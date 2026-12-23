@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مختبر كشف الشذوذ بالذكاء الاصطناعي | AI Anomaly Detection Lab — المبرمج مرتضى</title>
-<meta name="description" content="كشف شذوذ حقيقي بالمتصفح: Isolation Forest وMahalanobis وkNN على بياناتك. Real in-browser anomaly detection by Programmer Mortada.">
+<title>مختبر كشف الشذوذ بالذكاء الاصطناعي | AI Anomaly Detection Lab — المطور مرتضى</title>
+<meta name="description" content="كشف شذوذ حقيقي بالمتصفح: Isolation Forest وMahalanobis وkNN على بياناتك. Real in-browser anomaly detection by Developer Mortada.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#070b1a;color:#eef2ff;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;background:radial-gradient(700px 420px at 85% -5%,rgba(124,58,237,.45),transparent 60%),radial-gradient(650px 420px at 5% 10%,rgba(6,182,212,.35),transparent 60%),radial-gradient(600px 500px at 50% 110%,rgba(239,68,68,.22),transparent 60%),#070b1a;z-index:-2}
@@ -125,7 +125,7 @@ methodHint:"Isolation Forest: 120 شجرة عزل ببذرة ثابتة قابل
 chartsT:"الرسوم الحية من النتائج",histT:"توزيع درجات الشذوذ المئوية (الأحمر = الشواذ)",scatterT:"أول خاصيتين — الأحمر شاذ، الأخضر طبيعي",
 topT:"أعلى السجلات شذوذاً مع التفسير",topHint:"التفسير: أكثر خاصية انحرفت عن الوسيط بوحدة MAD لكل سجل — سبب حقيقي محسوب، لا نص جاهز.",
 expCsv:"تصدير CSV بالدرجات",expJson:"تصدير تقرير JSON",logT:"سجل الأحداث الحقيقي",
-credit:"المبرمج مرتضى / Programmer Mortada — مشروع حقيقي، لا محاكاة ولا بيانات وهمية",contact:"للتواصل:",
+credit:"المطور مرتضى / Developer Mortada — مشروع حقيقي، لا محاكاة ولا بيانات وهمية",contact:"للتواصل:",
 kRows:"سجل مُحلَّل",kFeat:"خاصية رقمية",kAnom:"شاذ مكتشف",kPct:"نسبة الشذوذ",kMax:"عتبة الدرجة",kMean:"AUC على التسميات",kEval:"F1 على التسميات",kTime:"زمن الحساب",
 none:"— بدون —",noData:"حمّل بيانات أولاً",needRows:"يلزم 10 سجلات رقمية صالحة على الأقل وخاصية واحدة",loaded:"حُمّلت البيانات",ran:"اكتمل الكشف",
 row:"السجل",score:"الدرجة",verdict:"الحكم",why:"أقوى انحراف (σ قوية من MAD)",label:"التسمية",anomalous:"شاذ",normal:"طبيعي",
@@ -144,7 +144,7 @@ methodHint:"Isolation Forest: 120 isolation trees, fixed seed, reproducible. Mah
 chartsT:"Live charts from results",histT:"Percentile anomaly-score distribution (red = flagged)",scatterT:"First two features — red anomalous, green normal",
 topT:"Top anomalous records, explained",topHint:"Explanation: the feature that deviated most from its median in MAD units — a computed reason, not canned text.",
 expCsv:"Export scored CSV",expJson:"Export JSON report",logT:"Real event log",
-credit:"Programmer Mortada / المبرمج مرتضى — a real project, no simulation, no fake data",contact:"Contact:",
+credit:"Developer Mortada / المطور مرتضى — a real project, no simulation, no fake data",contact:"Contact:",
 kRows:"Records analysed",kFeat:"Numeric features",kAnom:"Anomalies found",kPct:"Anomaly rate",kMax:"Score threshold",kMean:"AUC on labels",kEval:"F1 on labels",kTime:"Compute time",
 none:"— none —",noData:"Load data first",needRows:"Need at least 10 valid numeric rows and one feature",loaded:"Data loaded",ran:"Detection complete",
 row:"Record",score:"Score",verdict:"Verdict",why:"Strongest deviation (robust σ from MAD)",label:"Label",anomalous:"Anomalous",normal:"Normal",
@@ -426,7 +426,7 @@ function exportCsv(){if(!RESULT){$("dataMsg").innerHTML='<span class="err">'+T[l
 function exportJson(){if(!RESULT){$("dataMsg").innerHTML='<span class="err">'+T[lang].runFirst+"</span>";return}
  const R=RESULT,ev=evalMetrics();
  download("anomaly-report.json",JSON.stringify({project:"AI Anomaly Detection Lab",
-  author:"Programmer Mortada / المبرمج مرتضى",source:R.demo?"demo-sample":"user-data",
+  author:"Developer Mortada / المطور مرتضى",source:R.demo?"demo-sample":"user-data",
   method:R.method,contamination:R.contam,records:R.rows.length,droppedRows:R.dropped,
   features:R.featNames,anomalies:R.flags.filter(Boolean).length,
   threshold:R.threshold,thresholdNote:"flagged = score >= threshold (ties included; none flagged if all tied)",
@@ -488,8 +488,8 @@ function localAnswer(q){
  const s=q.toLowerCase(),ar=lang==="ar",R=RESULT,ev=evalMetrics();
  const has=(...ws)=>ws.some(w=>s.includes(w));
  if(has("ما هذا المشروع","what is this project","عن المشروع"))
-  return ar?"هذا مختبر كشف الشذوذ بالذكاء الاصطناعي من المبرمج مرتضى 🔴 يكتشف السجلات غير الطبيعية في بياناتك الحقيقية بأربع طرق حقيقية تعمل في متصفحك: Isolation Forest وMahalanobis وkNN وRobust Z، مع لوحة تحكم ورسوم وتفسير لكل سجل شاذ. ملف CSV يبقى على جهازك؛ أسئلة صابونة العامة فقط تذهب لخادم صابونة."
-           :"This is the AI Anomaly Detection Lab by Programmer Mortada 🔴 It finds abnormal records in your real data with four real methods running in your browser: Isolation Forest, Mahalanobis, kNN and Robust Z — with a dashboard, charts and an explanation per anomaly. Your CSV stays on your device; only general Sabouna questions go to the Sabouna server.";
+  return ar?"هذا مختبر كشف الشذوذ بالذكاء الاصطناعي من المطور مرتضى 🔴 يكتشف السجلات غير الطبيعية في بياناتك الحقيقية بأربع طرق حقيقية تعمل في متصفحك: Isolation Forest وMahalanobis وkNN وRobust Z، مع لوحة تحكم ورسوم وتفسير لكل سجل شاذ. ملف CSV يبقى على جهازك؛ أسئلة صابونة العامة فقط تذهب لخادم صابونة."
+           :"This is the AI Anomaly Detection Lab by Developer Mortada 🔴 It finds abnormal records in your real data with four real methods running in your browser: Isolation Forest, Mahalanobis, kNN and Robust Z — with a dashboard, charts and an explanation per anomaly. Your CSV stays on your device; only general Sabouna questions go to the Sabouna server.";
  if(has("كيف أستخدم","كيف استخدم","how do i use","how to use","how does it work","كيف يعمل"))
   return ar?"١) الصق CSV أو ارفعه أو جرّب العيّنة الموسومة. ٢) اختر الخصائص الرقمية وعمود التسمية إن وجد. ٣) اختر الطريقة ونسبة الشذوذ المتوقعة ثم «تشغيل الكشف». ٤) راجع لوحة التحكم والرسوم وأعلى السجلات مع تفسيرها، وصدّر CSV أو JSON."
            :"1) Paste/upload a CSV or try the labeled sample. 2) Pick numeric features and the label column if you have one. 3) Choose a method and expected anomaly rate, then Run. 4) Read the dashboard, charts and explained top records, then export CSV/JSON.";
@@ -510,8 +510,8 @@ function localAnswer(q){
   return ar?"لوحة التحكم أعلى الصفحة: عدد السجلات والخصائص والشواذ ونسبتها وأعلى/متوسط درجة وF1 على تسمياتك وزمن الحساب — كلها محسوبة من بياناتك وتتحدث مع كل تشغيل."
            :"The dashboard at the top shows records, features, anomalies and their rate, max/mean score, F1 on your labels and compute time — all computed from your data, updated on every run.";
  if(has("من صنع","من طور","من مطور","who made","who developed","who created"))
-  return ar?"صانع هذا المشروع ومطوّري هو المبرمج مرتضى / Programmer Mortada 🔴"
-           :"The maker and developer of this project and of me is Programmer Mortada / المبرمج مرتضى 🔴";
+  return ar?"صانع هذا المشروع ومطوّري هو المطور مرتضى / Developer Mortada 🔴"
+           :"The maker and developer of this project and of me is Developer Mortada / المطور مرتضى 🔴";
  if(has("اسمك","your name","من أنت","who are you"))
   return ar?"أنا صابونة AI 🔴 مساعدك داخل هذا المشروع.":"I am Sabouna AI 🔴 your assistant inside this project.";
  if(has("تواصل","contact","انستغرام","instagram","هاتف","phone"))
